@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Umer Altaf | Frontend Developer</title>
+<meta name="claude:search" content="Minimalist multi-page portfolio of Umer Altaf, a self-taught frontend developer. Opens with an animated loading intro, then moves between Home, About, Work, Game and Contact pages with curtain transitions, a custom cursor and a soft 3D sphere that shifts per page. Work is led by Atelier, a street-style fashion app; the Game page is a zoomable history timeline. Light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Umer Altaf, frontend developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--ink:#101114;--mute:#7d8088;--line:rgba(16,17,20,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0d0f;--ink:#eceef2;--mute:#8b8e96;--line:rgba(236,238,242,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0d0f;--ink:#eceef2;--mute:#8b8e96;--line:rgba(236,238,242,.16);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,#gc:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:11;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,56px);pointer-events:none}
+header>*{pointer-events:auto}
+.brand{font-weight:600;letter-spacing:-.01em}
+.pill{display:flex;align-items:center;gap:2px;padding:5px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pill a,.pill button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-size:.9rem;color:var(--mute);transition:background .25s,color .25s}
+.pill a:hover,.pill button:hover{color:var(--ink)}
+.pill a.on{background:var(--ink);color:var(--bg)}
+.pill button{padding:8px 12px}
+main{position:relative;z-index:2;padding:0 clamp(20px,4vw,56px)}
+#home{min-height:100svh;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(36px,8vh,80px)}
+h1{margin:0;font-weight:300;font-size:clamp(2.3rem,5.6vw,5.2rem);line-height:1.02;letter-spacing:-.035em;max-width:15ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(36px,8vh,80px);padding-top:20px;border-top:1px solid var(--line);font-size:.92rem;max-width:880px}
+.facts p{margin:0;color:var(--mute)}.facts b{display:block;font-weight:400;color:var(--ink)}
+.sec{grid-template-columns:minmax(110px,1fr) 4fr;gap:24px;align-content:start;padding:clamp(110px,18vh,170px) 0 20px}
+.sec>h2{margin:0;font-size:.95rem;font-weight:400;color:var(--mute)}
+.lead{margin:0;font-size:clamp(1.3rem,2.5vw,2.1rem);line-height:1.3;letter-spacing:-.02em;font-weight:300;max-width:28em}
+.w{display:grid;grid-template-columns:1.1fr 1.7fr .6fr;gap:8px 32px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line);transition:opacity .25s}
+.w:last-child{border-bottom:1px solid var(--line)}
+.w h3{margin:0;font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:400;letter-spacing:-.02em}
+.w p{margin:0;color:var(--mute);max-width:52ch}
+.w small{display:block;margin-top:8px;font-size:.9rem}
+.w em{font-style:normal;color:var(--mute);font-size:.9rem;text-align:right}
+.list:hover .w{opacity:.45}.list .w:hover{opacity:1}
+.lede{margin:0 0 24px;color:var(--mute);max-width:46ch}
+.gm{position:relative;height:clamp(360px,58vh,500px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#gc{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.gm.on #gc{touch-action:none;cursor:grab}
+.top{position:absolute;left:20px;right:20px;top:18px;display:flex;justify-content:space-between;gap:16px;pointer-events:none}
+.top b{font-weight:300;font-size:clamp(1.1rem,2.1vw,1.6rem);letter-spacing:-.02em;line-height:1.25;max-width:22em}
+.top span{color:var(--mute);font-size:.9rem;white-space:nowrap}
+.bar{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar small{color:var(--mute)}
+.bar div{display:flex;gap:6px}
+.gm button{all:unset;cursor:pointer;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;background:var(--bg);transition:background .2s,color .2s}
+.gm button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.gm button:disabled{opacity:.35;cursor:default}
+.gm button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px;background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.ov[hidden]{display:none}
+.ov p{margin:0;font-size:clamp(1.3rem,3vw,2.2rem);font-weight:300;letter-spacing:-.025em;max-width:20em;line-height:1.2}
+.alt{display:inline-block;margin-top:16px;color:var(--mute);font-size:.9rem}.alt:hover{color:var(--ink)}
+.big{display:inline-block;font-size:clamp(1.5rem,4.4vw,3.6rem);letter-spacing:-.035em;font-weight:300;overflow-wrap:anywhere;line-height:1.1}
+.big:hover{color:var(--mute)}
+footer{position:relative;z-index:2;padding:30px clamp(20px,4vw,56px) 36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:.9rem}
+footer a:hover{color:var(--ink)}
+.pg{display:none}.pg.act{display:block}.sec.act{display:grid}#home.act{display:flex}
+.big+.big{display:block;width:fit-content;margin-top:14px;font-size:clamp(1.1rem,2.4vw,1.8rem);color:var(--mute)}
+.pill a,.pill button{transition:background .25s,color .25s,transform .2s}
+.nx{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;margin-top:clamp(50px,9vh,100px);padding-top:22px;border-top:1px solid var(--line);font-size:clamp(1.4rem,3.6vw,3rem);font-weight:300;letter-spacing:-.03em;transition:padding .3s,transform .2s}
+.nx small{font-size:.9rem;color:var(--mute);letter-spacing:0}.nx:hover{padding-left:14px}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+@keyframes wd{from{transform:translateY(112%)}}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}.wd>span{display:inline-block}
+.pg.act .rv{animation:up .9s cubic-bezier(.2,.7,.1,1) backwards;animation-delay:calc(var(--i,0)*70ms + 250ms)}
+.pg.act .wd>span{animation:wd 1.1s cubic-bezier(.2,.7,.1,1) backwards;animation-delay:calc(var(--i,0)*70ms + 200ms)}
+#cu{position:fixed;inset:0;z-index:50;background:var(--ink);color:var(--bg);display:grid;place-items:center;transform:translateY(101%);pointer-events:none;font-size:clamp(2.4rem,8vw,7rem);font-weight:300;letter-spacing:-.04em}
+#cu.in{transform:translateY(0);transition:transform .6s cubic-bezier(.7,0,.2,1);pointer-events:auto}
+#cu.out{transform:translateY(-101%);transition:transform .65s cubic-bezier(.7,0,.2,1)}
+#in{position:fixed;inset:0;z-index:60;background:var(--ink);color:var(--bg);display:flex;justify-content:space-between;align-items:flex-end;padding:clamp(20px,4vw,56px);transition:transform .95s cubic-bezier(.7,0,.2,1)}
+#in.x{transform:translateY(-101%)}
+#in .it{font-size:clamp(1.5rem,3.6vw,3rem);font-weight:300;letter-spacing:-.03em;line-height:1.05;max-width:11ch}
+#in b{font-weight:300;font-size:clamp(4.5rem,18vw,15rem);line-height:.8;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+#in .wd>span{animation:wd 1s cubic-bezier(.2,.7,.1,1) backwards;animation-delay:calc(var(--i,0)*90ms + 150ms)}
+#cr{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--ink);border-radius:50%;z-index:70;pointer-events:none;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s}
+#cr.h{width:68px;height:68px;margin:-34px 0 0 -34px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+@media (prefers-reduced-motion:reduce){.pg.act .rv,.pg.act .wd>span,#in .wd>span{animation:none!important}}
+@media (max-width:760px){.sec{grid-template-columns:1fr;gap:18px}.w{grid-template-columns:1fr}.w em{text-align:left}.facts{grid-template-columns:1fr;gap:14px}}
+@media (max-width:560px){.brand{display:none}header{justify-content:center}.pill a{padding:8px 11px;font-size:.85rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="cu"><span id="cn"></span></div><div id="cr"></div>
+<div id="in" aria-hidden="true"><span class="it" id="it">Frontend developer. Umer Altaf.</span><b id="cnt">0</b></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="#home">Umer Altaf</a>
+  <nav class="pill" aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#game">Game</a><a href="#contact">Contact</a><button id="th" aria-label="Switch between light and dark theme">◐</button></nav>
+</header>
+<main>
+<section class="pg" id="home">
+  <h1>Frontend developer building quiet, fast interfaces.</h1>
+  <div class="facts">
+    <p><b>Focus</b>Responsive, mobile-first sites</p>
+    <p><b>Stack</b>HTML, CSS, Tailwind, Bootstrap, JavaScript, Three.js</p>
+    <p><b>Now</b>Building Atelier, a street-style fashion app</p>
+  </div>
+</section>
+<section class="sec pg" id="about">
+  <h2>About</h2>
+  <div><p class="lead">I’m Umer, a self-taught digital builder. From cubing sites to a fashion app, I keep the code clear and the interface simple, and I’m always learning something new.</p><p class="lede" style="margin-top:28px">I build mobile-first, responsive sites with Tailwind CSS, Bootstrap and pure JavaScript. Most of what I know I learned by building: a cubing site, a calculator, a landing page and now a fashion app.</p></div>
+</section>
+<section class="sec pg" id="work">
+  <h2>Work</h2>
+  <div class="list">
+    <a class="w" href="https://github.com/UmerAltaf2011/Atelier"><h3>Atelier</h3><p>Pick a style archetype, answer an AI quiz that asks different questions every time, and browse pieces from Pakistani and global brands.<small>Casual, business casual, floral, old money, minimalism, starboy.</small></p><em>Fashion app ↗</em></a>
+    <div class="w"><h3>SolveStream</h3><p>Record solves, view algorithms and track your cubing progress.</p><em>Web app</em></div>
+    <div class="w"><h3>Scientific Calculator</h3><p>Basic to advanced calculations in vanilla JavaScript.</p><em>Tool</em></div>
+    <a class="w" href="https://product-landing-page-zeta-five.vercel.app/"><h3>Nike Landing Page</h3><p>My first responsive landing page, built with Tailwind.</p><em>Landing page ↗</em></a>
+  </div>
+</section>
+<section class="sec pg" id="game">
+  <h2>Game</h2>
+  <div>
+    <p class="lede">Timeline: place five historic events on the right year. Zoom in for precision, zoom out for the big picture.</p>
+    <div class="gm" id="gm">
+      <canvas id="gc" tabindex="0" aria-label="History timeline. Click to place a guess, drag to pan, use plus and minus to zoom."></canvas>
+      <div class="top"><b id="q"></b><span id="sc"></span></div>
+      <div class="bar"><small id="hint"></small><div><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="lock" disabled>Lock in</button></div></div>
+      <div class="ov" id="ov"><p id="ovt">Test your sense of history.</p><button id="go">Start</button></div>
+    </div>
+    <a class="alt" href="https://umers-portfolio.vercel.app/game.html">Open the original game ↗</a>
+  </div>
+</section>
+<section class="sec pg" id="contact">
+  <h2>Contact</h2>
+  <div><a class="big" href="mailto:umeraltaf417@gmail.com">umeraltaf417@gmail.com</a><a class="big" href="https://github.com/UmerAltaf2011">github.com/UmerAltaf2011 ↗</a><p class="lede" style="margin-top:36px">Tip: use the ← and → keys to move between pages.</p></div>
+</section>
+</main>
+<footer><span>© 2026 Umer Altaf</span><span><a href="https://github.com/UmerAltaf2011">GitHub</a> &nbsp; <a href="#home">Home</a></span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var root=document.documentElement,cv=document.getElementById('gl'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(i){return document.getElementById(i)};
+try{var sv=localStorage.getItem('theme');if(sv)root.setAttribute('data-theme',sv)}catch(e){}
+$('th').onclick=function(){var c=root.getAttribute('data-theme'),d=c?c==='dark':matchMedia('(prefers-color-scheme:dark)').matches,n=d?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}};
+var links=[].slice.call(document.querySelectorAll('.pill a'));
+
+/* ---------- History timeline game ---------- */
+var EV=[[-2560,"The Great Pyramid of Giza is completed"],[-753,"Rome is traditionally founded"],[-323,"Alexander the Great dies in Babylon"],[476,"The Western Roman Empire falls"],[1066,"The Battle of Hastings"],[1215,"Magna Carta is sealed"],[1453,"Constantinople falls to the Ottomans"],[1492,"Columbus reaches the Americas"],[1776,"The US Declaration of Independence is adopted"],[1789,"The French Revolution begins"],[1903,"The Wright brothers make the first powered flight"],[1947,"Pakistan becomes independent"],[1969,"Apollo 11 lands on the Moon"],[1989,"The Berlin Wall falls"]];
+var gc=$('gc'),gx=gc.getContext('2d'),gm=$('gm'),W=600,H=400,S={ppy:.1,cx:-550},st='idle',Q=[],ri=0,score=0,guess=null,ans=0,P={},drag=0,sx0=0,cx0=0,pd=0,LO=-3200,HI=2100,STEPS=[1,2,5,10,25,50,100,250,500,1000],tw=null;
+function minP(){return W/(HI-LO)}
+function clampV(){S.ppy=Math.max(minP(),Math.min(80,S.ppy));S.cx=Math.max(LO,Math.min(HI,S.cx))}
+function X(y){return W/2+(y-S.cx)*S.ppy}function Y(px){return S.cx+(px-W/2)/S.ppy}
+function fmt(y){y=Math.round(y);return y<0?(-y)+' BCE':y+(y<1000?' CE':'')}
+function fit(){var b=gc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=b.width||600;H=b.height||400;gc.width=W*d;gc.height=H*d;gx.setTransform(d,0,0,d,0,0);clampV();draw()}
+function draw(){
+ var cs=getComputedStyle(root),ink=cs.getPropertyValue('--ink').trim(),mu=cs.getPropertyValue('--mute').trim(),ln=cs.getPropertyValue('--line').trim(),ay=H*.6,i,y;
+ gx.clearRect(0,0,W,H);gx.font='12px "Hanken Grotesk",system-ui,sans-serif';gx.textAlign='center';
+ var raw=80/S.ppy,step=STEPS.find(function(s){return s>=raw})||1000,l=Y(0),r=Y(W);
+ gx.strokeStyle=ink;gx.fillStyle=mu;gx.lineWidth=1;gx.beginPath();gx.moveTo(0,ay);gx.lineTo(W,ay);gx.stroke();
+ var ms=step/5;if(ms*S.ppy>=12&&ms>=1){gx.strokeStyle=ln;gx.beginPath();for(y=Math.ceil(l/ms)*ms;y<=r;y+=ms){gx.moveTo(X(y),ay);gx.lineTo(X(y),ay+5)}gx.stroke()}
+ gx.strokeStyle=ink;gx.beginPath();for(y=Math.ceil(l/step)*step;y<=r;y+=step){if(y===0)continue;gx.moveTo(X(y),ay-7);gx.lineTo(X(y),ay+7)}gx.stroke();
+ for(y=Math.ceil(l/step)*step;y<=r;y+=step){if(y!==0)gx.fillText(fmt(y),X(y),ay+26)}
+ if(ans&&st==='reveal'){gx.strokeStyle=ink;gx.lineWidth=3;gx.beginPath();gx.moveTo(X(guess),ay);gx.lineTo(X(ans),ay);gx.stroke();gx.lineWidth=1;gx.fillStyle=ink;gx.beginPath();gx.arc(X(ans),ay,7,0,7);gx.fill();gx.textAlign='center';gx.fillText(fmt(ans),X(ans),ay-18)}
+ if(guess!==null&&(st==='play'||st==='reveal')){gx.strokeStyle=ink;gx.fillStyle=getComputedStyle(root).getPropertyValue('--bg').trim();gx.beginPath();gx.moveTo(X(guess),ay-60);gx.lineTo(X(guess),ay);gx.stroke();gx.beginPath();gx.arc(X(guess),ay,6,0,7);gx.fill();gx.stroke();gx.fillStyle=ink;gx.fillText(fmt(guess),X(guess),ay-68)}
+}
+function go(c,p){clearInterval(tw);var n=0;tw=setInterval(function(){S.cx+=(c-S.cx)*.18;S.ppy+=(p-S.ppy)*.18;clampV();draw();if(++n>40||(Math.abs(c-S.cx)<.2/S.ppy&&Math.abs(p-S.ppy)<.001*S.ppy)){S.cx=c;S.ppy=p;clampV();draw();clearInterval(tw)}},16)}
+function zoomAt(px,f){var y=Y(px);S.ppy=S.ppy*f;clampV();S.cx=y-(px-W/2)/S.ppy;clampV();draw()}
+function active(){return st==='play'||st==='reveal'}
+function hint(){$('hint').textContent=st==='play'?'Click the line to place a guess. Drag to pan, scroll to zoom.':''}
+function next(){st='play';guess=null;ans=Q[ri][0];$('q').textContent=Q[ri][1];$('sc').textContent='Round '+(ri+1)+' of 5   Score '+score;$('lock').textContent='Lock in';$('lock').disabled=true;$('ov').hidden=true;gm.classList.add('on');hint();go(-550,minP())}
+function start(){Q=EV.slice().sort(function(){return Math.random()-.5}).slice(0,5);ri=0;score=0;next()}
+function lock(){
+ if(st==='play'&&guess!==null){var e=Math.abs(guess-ans),pts=Math.round(1000*Math.pow(.995,e));score+=pts;st='reveal';
+  $('q').textContent=fmt(ans)+'. You were '+e+(e===1?' year':' years')+' off, +'+pts+' points.';$('sc').textContent='Round '+(ri+1)+' of 5   Score '+score;$('lock').textContent=ri<4?'Next':'Finish';$('hint').textContent='';
+  go((guess+ans)/2,Math.min(80,Math.max(minP(),W*.55/Math.max(40,e))));draw()}
+ else if(st==='reveal'){ri++;if(ri<5)next();else{st='end';gm.classList.remove('on');$('ovt').textContent='You scored '+score+' out of 5000.';$('go').textContent='Play again';$('ov').hidden=false;guess=null;ans=0;go(-550,minP())}}
+}
+$('go').onclick=start;$('lock').onclick=lock;
+$('zi').onclick=function(){if(active())zoomAt(W/2,1.8)};$('zo').onclick=function(){if(active())zoomAt(W/2,1/1.8)};
+gc.addEventListener('wheel',function(e){if(!active())return;e.preventDefault();zoomAt(e.offsetX,Math.exp(-e.deltaY*.002))},{passive:false});
+gc.addEventListener('keydown',function(e){if(!active())return;if(e.key==='+'||e.key==='=')zoomAt(W/2,1.5);else if(e.key==='-')zoomAt(W/2,1/1.5);else if(e.key==='ArrowLeft'){S.cx-=60/S.ppy;clampV();draw()}else if(e.key==='ArrowRight'){S.cx+=60/S.ppy;clampV();draw()}else return;e.preventDefault()});
+function pc(){return Object.keys(P).length}
+function pdist(){var k=Object.keys(P);return Math.abs(P[k[0]]-P[k[1]])||1}
+gc.addEventListener('pointerdown',function(e){gc.setPointerCapture(e.pointerId);P[e.pointerId]=e.offsetX;drag=0;sx0=e.offsetX;cx0=S.cx;if(pc()===2)pd=pdist()});
+gc.addEventListener('pointermove',function(e){if(!(e.pointerId in P)||!active())return;P[e.pointerId]=e.offsetX;
+ if(pc()===1){var dx=e.offsetX-sx0;if(Math.abs(dx)>5)drag=1;if(drag){S.cx=cx0-dx/S.ppy;clampV();draw()}}
+ else if(pc()===2){drag=1;var d=pdist(),k=Object.keys(P),m=(P[k[0]]+P[k[1]])/2;zoomAt(m,d/pd);pd=d}});
+function up(e){if(pc()===1&&!drag&&st==='play'){guess=Math.round(Y(e.offsetX));$('lock').disabled=false;draw()}delete P[e.pointerId];sx0=0;if(pc()===1){var k=Object.keys(P)[0];sx0=P[k];cx0=S.cx}}
+gc.addEventListener('pointerup',up);gc.addEventListener('pointercancel',function(e){delete P[e.pointerId]});
+addEventListener('resize',fit);addEventListener('load',fit);fit();S.ppy=minP();S.cx=-550;draw();
+new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener&&matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+
+/* ---------- Background sphere ---------- */
+try{
+if(!window.THREE)throw 0;
+var r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.z=9;
+sc.add(new THREE.HemisphereLight(0xffffff,0x8d8f99,.85));
+var dl=new THREE.DirectionalLight(0xffffff,1);dl.position.set(-4,5,6);sc.add(dl);
+var g=new THREE.SphereGeometry(1.7,64,64),mat=new THREE.MeshStandardMaterial({color:0x101114,roughness:.45,metalness:0}),m=new THREE.Mesh(g,mat);sc.add(m);
+var A=g.attributes.position.array,B=A.slice(),px=0,py=0,sx=0,sy=0,n=0,born=1e15,ssm=1;
+addEventListener('pointermove',function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+function rs(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',rs);rs();
+function loop(now){
+ var t=RM?0:now/1000,s=scrollY/innerHeight,wide=innerWidth>800,k=Math.max(0,Math.min((now-born)/1200,1)),e=1-Math.pow(1-k,3);
+ if(n++%20===0)mat.color.set(getComputedStyle(root).getPropertyValue('--ink').trim()||'#101114');
+ for(var i=0;i<B.length;i+=3){var x=B[i],y=B[i+1],z=B[i+2],f=1+.09*Math.sin(x*1.6+t*.7)*Math.sin(y*1.4+t*.5)+.05*Math.sin(z*2.2+t*.9);A[i]=x*f;A[i+1]=y*f;A[i+2]=z*f}
+ g.attributes.position.needsUpdate=true;
+ var tx=(wide?PX[cur]:0)+px*.5,ty=(wide?PY[cur]:PYm[cur])-py*.4;
+ sx+=(tx-sx)*.05;sy+=(ty-sy)*.05;m.position.set(sx,sy,0);
+ m.rotation.y=t*.1+px*.6;m.rotation.x=py*.4;
+ ssm+=(PS[cur]-ssm)*.05;m.scale.setScalar(e*(wide?1:.7)*ssm);
+ cv.style.opacity=(wide?1:.55)*PO[cur];
+ r.render(sc,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}catch(err){cv.style.display='none'}
+
+/* ---------- Pages, intro, cursor ---------- */
+var PG=['home','about','work','game','contact'],NM={home:'Home',about:'About',work:'Work',game:'Game',contact:'Contact'},cur=0,shown='home',busy2=false,cu=$('cu'),
+ PX=[2.9,3.4,3.6,0,3.2],PY=[0,-.2,0,0,-.4],PYm=[1.9,2.2,2.6,2.8,2.4],PS=[1,.8,.7,.5,1],PO=[1,.4,.12,.08,.3];
+function split(el){var t=el.textContent.trim(),w=t.split(/\s+/),i=0;el.setAttribute('aria-label',t);el.textContent='';w.forEach(function(x){var a=document.createElement('span'),b=document.createElement('span');a.className='wd';a.setAttribute('aria-hidden','true');b.textContent=x;b.style.setProperty('--i',i++);a.appendChild(b);el.appendChild(a);el.appendChild(document.createTextNode(' '))})}
+['#home h1','#about .lead','#it'].forEach(function(s){split(document.querySelector(s))});
+PG.forEach(function(id,n){var p=$(id),i=0;if(id!=='home'){var nx=NM[PG[(n+1)%PG.length]],a=document.createElement('a');a.className='nx';a.href='#'+PG[(n+1)%PG.length];a.innerHTML='<small>Next</small><span>'+nx+' ↗</span>';p.appendChild(a)}
+ [].forEach.call(p.querySelectorAll('.facts p,.w,.lede,.gm,.big,.alt,.sec>h2,.nx'),function(e){e.classList.add('rv');e.style.setProperty('--i',i++)})});
+function route(){var id=(location.hash||'#home').slice(1);return PG.indexOf(id)<0?'home':id}
+function setPage(id){PG.forEach(function(p){$(p).classList.toggle('act',p===id)});cur=PG.indexOf(id);links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});scrollTo(0,0);if(id==='game')fit()}
+function go2(id){if(RM){setPage(id);return}
+ busy2=true;$('cn').textContent=NM[id];cu.className='in';
+ setTimeout(function(){setPage(id);cu.className='out';setTimeout(function(){cu.className='';busy2=false;if(route()!==shown){shown=route();go2(shown)}},700)},650)}
+addEventListener('hashchange',function(){var id=route();if(!busy2&&id!==shown){shown=id;go2(id)}});
+addEventListener('keydown',function(e){if(e.defaultPrevented||e.target===gc||e.altKey||e.ctrlKey||e.metaKey)return;var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d)location.hash='#'+PG[(cur+d+PG.length)%PG.length]});
+[].forEach.call(document.querySelectorAll('.pill a,.big,.nx'),function(el){el.addEventListener('pointermove',function(e){if(RM)return;var b=el.getBoundingClientRect();el.style.transform='translate('+(e.clientX-b.left-b.width/2)*.18+'px,'+(e.clientY-b.top-b.height/2)*.28+'px)'});el.addEventListener('pointerleave',function(){el.style.transform=''})});
+var cr=$('cr'),mx=0,my=0,qx2=0,qy2=0;
+if(matchMedia('(pointer:fine)').matches&&!RM){addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;cr.style.opacity=1;cr.classList.toggle('h',!!(e.target.closest&&e.target.closest('a,button,.w,#gc')))});(function f(){qx2+=(mx-qx2)*.18;qy2+=(my-qy2)*.18;cr.style.transform='translate('+qx2+'px,'+qy2+'px)';requestAnimationFrame(f)})()}
+function begin(){born=performance.now();shown=route();setPage(shown)}
+var inn=$('in'),cnt=$('cnt');
+if(RM){inn.remove();begin()}else{document.body.style.overflow='hidden';var t0=performance.now();(function f(n){var k=Math.min((n-t0)/1900,1);cnt.textContent=Math.round(k*100);if(k<1)requestAnimationFrame(f);else{inn.classList.add('x');document.body.style.overflow='';begin();setTimeout(function(){inn.remove()},1000)}})(t0)}
+})();
+</script>
+</body>
+</html>
